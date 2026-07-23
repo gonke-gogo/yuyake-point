@@ -41,7 +41,7 @@ func TestNewPointCard(t *testing.T) {
 	if pc.StampCount != 7 {
 		t.Errorf("StampCount = %v, want %v", pc.StampCount, 7)
 	}
-	if pc.Status != domain.StatusSupporter {
-		t.Errorf("Status = %v, want %v", pc.Status, domain.StatusSupporter)
+	if pc.Status() != domain.StatusSupporter {
+		t.Errorf("Status() = %v, want %v", pc.Status(), domain.StatusSupporter)
 	}
 }

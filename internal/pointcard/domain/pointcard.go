@@ -27,13 +27,15 @@ func NewStatus(stampCount int) Status {
 type PointCard struct {
 	VisitorID  VisitorID
 	StampCount int
-	Status     Status
 }
 
 func NewPointCard(visitorID VisitorID, stampCount int) PointCard {
 	return PointCard{
 		VisitorID:  visitorID,
 		StampCount: stampCount,
-		Status:     NewStatus(stampCount),
 	}
+}
+
+func (p PointCard) Status() Status {
+	return NewStatus(p.StampCount)
 }

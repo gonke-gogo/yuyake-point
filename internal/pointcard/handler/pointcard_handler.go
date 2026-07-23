@@ -10,7 +10,7 @@ import (
 )
 
 // PointCardHandler adapts HTTP requests to GetPointCardUsecase. It holds no
-// business logic: status computation happens in domain.NewPointCard, not
+// business logic: status computation happens in PointCard.Status, not
 // here.
 type PointCardHandler struct {
 	getPointCard *usecase.GetPointCardUsecase
@@ -37,6 +37,6 @@ func (h *PointCardHandler) Get(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, pointCardResponse{
 		VisitorID:  int64(pc.VisitorID),
 		StampCount: pc.StampCount,
-		Status:     string(pc.Status),
+		Status:     string(pc.Status()),
 	})
 }

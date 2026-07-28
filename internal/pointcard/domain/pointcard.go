@@ -25,17 +25,31 @@ func NewStatus(stampCount int) Status {
 // PointCard is not persisted as its own table; it is assembled from the
 // stamp count aggregated by StampRepository.CountByVisitor.
 type PointCard struct {
-	VisitorID  VisitorID
-	StampCount int
+	visitorID  VisitorID
+	stampCount int
 }
 
-func NewPointCard(visitorID VisitorID, stampCount int) PointCard {
-	return PointCard{
-		VisitorID:  visitorID,
-		StampCount: stampCount,
+func NewPointCard(visitorID VisitorID, stampCount int) (PointCard, error) {
+	if visitorID == 0 {
+		return PointCard{}, ErrInvalidVisitorID
 	}
+	if stampCount < 0 {
+		return PointCard{}, ErrInvalidStampCount
+	}
+	return PointCard{
+		visitorID:  visitorID,
+		stampCount: stampCount,
+	}, nil
+}
+
+func (p PointCard) VisitorID() VisitorID {
+	return p.visitorID
+}
+
+func (p PointCard) StampCount() int {
+	return p.stampCount
 }
 
 func (p PointCard) Status() Status {
-	return NewStatus(p.StampCount)
+	return NewStatus(p.stampCount)
 }

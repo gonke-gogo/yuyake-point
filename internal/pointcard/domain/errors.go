@@ -9,4 +9,6 @@ var (
 	ErrVisitorNotFound     = errors.New("visitor not found")
 	ErrEventNotFound       = errors.New("event not found")
 	ErrDuplicateStamp      = errors.New("stamp already exists for this visitor and event")
+	ErrInvalidVisitorID    = errors.New("visitor id must not be zero")
+	ErrInvalidStampCount   = errors.New("stamp count must not be negative")
 )

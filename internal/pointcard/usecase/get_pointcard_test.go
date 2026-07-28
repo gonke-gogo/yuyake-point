@@ -26,8 +26,8 @@ func TestGetPointCardUsecase_Execute(t *testing.T) {
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
-		if got.StampCount != 6 {
-			t.Errorf("StampCount = %d, want %d", got.StampCount, 6)
+		if got.StampCount() != 6 {
+			t.Errorf("StampCount() = %d, want %d", got.StampCount(), 6)
 		}
 		if got.Status() != domain.StatusSupporter {
 			t.Errorf("Status() = %v, want %v", got.Status(), domain.StatusSupporter)
@@ -47,8 +47,8 @@ func TestGetPointCardUsecase_Execute(t *testing.T) {
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
-		if got.StampCount != 0 {
-			t.Errorf("StampCount = %d, want %d", got.StampCount, 0)
+		if got.StampCount() != 0 {
+			t.Errorf("StampCount() = %d, want %d", got.StampCount(), 0)
 		}
 		if got.Status() != domain.StatusBeginner {
 			t.Errorf("Status() = %v, want %v", got.Status(), domain.StatusBeginner)

@@ -35,8 +35,8 @@ func (h *PointCardHandler) Get(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, http.StatusOK, pointCardResponse{
-		VisitorID:  int64(pc.VisitorID),
-		StampCount: pc.StampCount,
+		VisitorID:  int64(pc.VisitorID()),
+		StampCount: pc.StampCount(),
 		Status:     string(pc.Status()),
 	})
 }

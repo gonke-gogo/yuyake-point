@@ -29,6 +29,9 @@ func (u *GetPointCardUsecase) Execute(ctx context.Context, visitorID domain.Visi
 		return nil, err
 	}
 
-	pc := domain.NewPointCard(visitorID, count)
+	pc, err := domain.NewPointCard(visitorID, count)
+	if err != nil {
+		return nil, err
+	}
 	return &pc, nil
 }
